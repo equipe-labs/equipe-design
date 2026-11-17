@@ -1,0 +1,20 @@
+{
+  "name": "@equipe-design/hub",
+  "version": "0.1.0",
+  "description": "Builds the static equipe Hub: open registry items and original styles, each with version, sha256 and license.",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "build": "node src/main.ts",
+    "test:install": "node scripts/install-fixture.ts"
+  },
+  "dependencies": {
+    "@equipe-design/emit": "0.1.0",
+    "@equipe-design/remix": "0.1.0"
+  },
+  "devDependencies": {
+    "shadcn": "4.23.0"
+  }
+}

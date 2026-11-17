@@ -231,7 +231,7 @@ def make(sysd):
         'typography': ftype,
         'shadow': {'md': {'$type': 'shadow', '$value': shL, '$extensions': {'mode': {'dark': shD}}}},
         'motion': motion,
-        '$extensions': {'equipe.library': {'name': sysd['id'], 'genre': sysd['ko'], 'origin': 'original', 'fontLicense': 'OFL-1.1'}},
+        '$extensions': {'equipe.library': {'name': sysd['id'], 'genre': sysd['ko'], 'origin': 'original', 'fontLicense': 'OFL-1.1', 'license': 'Apache-2.0', 'version': '1.0.0'}},
     }
     return tokens, mL, mD
 

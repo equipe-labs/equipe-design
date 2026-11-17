@@ -23,6 +23,8 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm test
+      # equipe Hub guards: fails on ext-* styles, reference screenshots, secrets, missing licenses
+      - run: npm run hub:build
       - run: npx equipe-design --help
 
   kotlin:
