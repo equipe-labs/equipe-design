@@ -14,7 +14,9 @@
     "lint": "npm run typecheck && npm run check:types && eslint .",
     "typecheck": "tsc -p tsconfig.json",
     "gen:types": "node scripts/gen-types.mjs",
-    "check:types": "node scripts/gen-types.mjs --check"
+    "check:types": "node scripts/gen-types.mjs --check",
+    "hub:build": "node packages/hub/src/main.ts",
+    "hub:test:install": "node packages/hub/scripts/install-fixture.ts"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

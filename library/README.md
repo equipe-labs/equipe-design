@@ -20,6 +20,7 @@
 ## 라이선스 고지
 
 - 오리지널 30개의 서체는 모두 OFL-1.1(Google Fonts)이다. 토큰에는 `fontLicense: OFL-1.1`로 적혀 있다. 서체 파일을 함께 내보낼 때만 OFL 문구를 넣는다.
+- 오리지널 토큰 자체는 Apache-2.0이다. 토큰의 `$extensions["equipe.library"]`에 `license: Apache-2.0`와 `version`(semver)이 있고, equipe Hub(`npm run hub:build`)는 둘 중 하나라도 없으면 빌드를 멈춘다. 토큰을 바꾸면 `version`을 올린다.
 - 오픈소스(MIT, Apache-2.0)에서 받은 값은 그 라이선스가 요구하는 고지를 **내려받는 파일의 `LICENSE`·`NOTICE`에만** 넣는다. 고지 원문은 비공개 출처 파일 옆에 두고, 발행 때 해당 스타일의 내려받는 파일에 붙인다. 이 목록·API 응답·화면에는 넣지 않는다.
 - 로고, 전용 서체, 아이콘, 일러스트는 어느 스타일에도 담지 않는다.
 

@@ -37,6 +37,39 @@ A library of ready styles to pick and remix is planned but not available yet: th
 `design_library_*` MCP tools have no public server to talk to for now (`https://equipe.im/api/design/v1` answers 404).
 They work against a local server (`EQUIPE_DESIGN_API`) for development — see [docs/library-api.md](docs/library-api.md).
 
+## equipe Hub (static, not deployed yet)
+
+`npm run hub:build` writes a static `dist/hub/` — plain files any static host can serve, and that
+`npx shadcn add` installs from:
+
+| Path | What |
+|---|---|
+| `index.json` | `{version, items[{name, kind, version, sha256, license, url}]}` — one entry per published JSON file |
+| `r/<name>.json` | shadcn registry items: the components in `packages/registry` (more as they are built), the `all` bundle, and one `registry:theme` per original style |
+| `styles/<slug>/tokens.json` | the original style's DTCG tokens, with its `LICENSE` and `NOTICE` |
+| `licenses/` | upstream license texts the registry items cite (shadcn/ui, MIT) |
+
+URLs use `HUB_BASE_URL` (default `https://design.equipe.im`; the host isn't decided yet). Two builds of the
+same tree are byte-identical, so a consumer can pin an item by `version` and refuse it when its `sha256`
+doesn't match.
+
+```bash
+npm run hub:build                                   # dist/hub/
+HUB_BASE_URL=http://localhost:4000 npm run hub:build
+npx shadcn add https://design.equipe.im/r/hush.json  # a style theme (once a host serves it)
+npm run hub:test:install -- button hush              # serve a build locally, install into a clean React + Tailwind v4 app, typecheck, build
+```
+
+**What the Hub publishes**: only open-licensed things made for or adapted by equipe-design — registry items
+with their upstream provenance and license, and the 30 original styles (Apache-2.0; the fonts they name are
+OFL-1.1 and are not included).
+
+**What it never does**: publish extracted (`ext-*`) styles or anything from an extraction; ship screenshots
+or images of other products; carry keys, tokens or passwords; include an item or style without a clear open
+license; take accounts, accept uploads, or collect analytics. The build fails (and CI with it) when a
+`ext-*` style, a raster image under a reference/screenshot folder, a secret-looking string, or an item or
+style without an open license is found in what it reads or writes — and removes any earlier output.
+
 ## Intended use
 
 - **For**: analysing your own sites and the services you use, learning how a design system is put together, and turning what you see into a design system of your own — shadcn-level components included.
@@ -61,6 +94,7 @@ To report a misuse or a problem with a result, open an issue.
 | `packages/cli` | `equipe-design` | The `equipe-design` command. Every file in `src/commands/` is a command and registers itself |
 | `packages/client` | `@equipe-design/client` | Client for the design library API (coming soon, [docs/library-api.md](docs/library-api.md)), and local pull/remix of library styles |
 | `packages/mcp` | `@equipe-design/mcp` | MCP server `design` (stdio). Every file in `src/tools/` is a tool and registers itself |
+| `packages/hub` | `@equipe-design/hub` | Builds the static equipe Hub (`npm run hub:build`) and its publishing guards |
 
 ## Development
 

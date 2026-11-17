@@ -11,6 +11,7 @@ import { resolveFiles, type DtcgFiles } from './tokens.ts';
 export { toDtcg, modelFromResolved, radiusNames, equipeTokensJson, type ToDtcgOptions } from './dtcg.ts';
 export { resolveFiles, type DtcgFiles, type Json, type JsonObject, type Token } from './tokens.ts';
 export type { EmitOptions };
+export { shadcnVars, type ShadcnVars } from './formats/shadcn.ts';
 
 export const FORMATS = ['dtcg', 'css', 'tailwind', 'shadcn', 'swift', 'kotlin'] as const;
 export type Format = (typeof FORMATS)[number];
